@@ -1,4 +1,10 @@
+let bookOne = new Book("Game of Thrones", "George R. R. Martin", "read");
+
+let bookTwo = new Book("Critique of Pure Reason", "Immanuel Kant", "read");
+
+
 const myLibrary = [];
+
 
 function Book(title, author, read) {
   if (!new.target) {
@@ -12,15 +18,13 @@ function Book(title, author, read) {
   };
 }
 
-let bookOne = new Book("Game of Thrones", "George R. R. Martin", "read");
 
 function addBookToLibrary(books, title, author, read) {
   myLibrary.push({title, author, read});
   return books;
 }
 
- myLibrary.push(bookOne);
-  console.log(myLibrary);
+ 
 
 
 let uuid = self.crypto.randomUUID();
@@ -36,5 +40,9 @@ bookOne.sayBook()
 
 
 
-const moreBooks = ["Critique of Pure Reason", "Immanuel Kant", "read"];
-console.log(addBookToLibrary(moreBooks)); 
+myLibrary.push(bookOne);
+  console.log(myLibrary);
+
+myLibrary.push(bookTwo);
+  console.log(myLibrary);
+ 
