@@ -24,25 +24,24 @@ function addBookToLibrary(books, title, author, read) {
   return books;
 }
 
- 
+
+function displayBook() {
+  for (int i = 0; i < myLibrary.length; i++) {
+  System.out.println(cars[i]);
+}};
 
 
-let uuid = self.crypto.randomUUID();
+
+let uuid = crypto.randomUUID();
 console.log(uuid);
 
-bookOne.sayBook() 
-
-
-// const bookOne = document.querySelector("#bookOne"); //
-// bookOne.dataset.idnumber; "7dcab080-56db-471e-a2d2-261d3c8b6d55"
+bookOne.sayBook()
+bookTwo.sayBook()
 
 
 
 
 
-myLibrary.push(bookOne);
+myLibrary.push(bookOne, bookTwo);
   console.log(myLibrary);
 
-myLibrary.push(bookTwo);
-  console.log(myLibrary);
- 
