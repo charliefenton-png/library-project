@@ -41,7 +41,7 @@ function renderCards(array) {
   const cardsHTML = array.map((book) => {
     return `
       <div class="card">
-        <h3>${book.name}</h3>
+        <h3>${book}</h3>
         <p><strong>Role:</strong> ${book.title}</p>
         <p><strong>Email:</strong> ${book.author}</p>
         <p><strong>Email:</strong> ${book.read}</p>
