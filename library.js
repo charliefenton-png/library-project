@@ -1,4 +1,8 @@
-let myLibrary = [];
+let myLibrary = [
+  { title: 'The Hobbit', author: 'J.R.R. Tolkien', read: true },
+  { title: 'Dune', author: 'Frank Herbert', read: false },
+  { title: 'Project Hail Mary', author: 'Andy Weir', read: true }
+];
 
 let bookOne = new Book("Game of Thrones", "George R. R. Martin", "read");
 
@@ -21,66 +25,55 @@ function Book(title, author, read) {
 }
 
 
-function addBookToLibrary(books, title, author, read) {
+function addBookToLibrary(title, author, read) {
   myLibrary.push({title, author, read});
-  return books;
+  return title, author, read;
 }
 
 
 
-const users = [
-  { id: 1, name: 'Alice', role: 'Admin', email: 'alice@example.com' },
-  { id: 2, name: 'Bob', role: 'Editor', email: 'bob@example.com' },
-  { id: 3, name: 'Charlie', role: 'Viewer', email: 'charlie@example.com' }
-];
 
-function renderCards(array) {
-  const container = document.getElementById('card-container');
+function renderBookCards(books, container) {
+  const fragment = document.createDocumentFragment();
 
-  // Map each object to an HTML string and join them together
-  const cardsHTML = array.map((book) => {
-    return `
-      <div class="card">
-        <h3>${book}</h3>
-        <p><strong>Role:</strong> ${book.title}</p>
-        <p><strong>Email:</strong> ${book.author}</p>
-        <p><strong>Email:</strong> ${book.read}</p>
-      </div>
-    `;
-  }).join('');
+  books.forEach((book) => {
+    // 1. Create the main card wrapper
+    const card = document.createElement('div');
+    card.classList.add('book-card');
 
-  // Inject the generated HTML into the container
-  
-  container.textContent = cardsHTML;
+    // 2. Create and populate the title
+    const titleEl = document.createElement('h3');
+    titleEl.textContent = book.title;
+    titleEl.classList.add('book-title');
+
+    // 3. Create and populate the author
+    const authorEl = document.createElement('p');
+    authorEl.textContent = `By ${book.author}`;
+    authorEl.classList.add('book-author');
+
+    // 4. Create and populate the read status
+    const statusEl = document.createElement('span');
+    statusEl.textContent = book.read ? 'Read' : 'Not read yet';
+    statusEl.classList.add('book-status', book.read ? 'is-read' : 'is-unread');
+
+    // 5. Assemble the card
+    card.append(titleEl, authorEl, statusEl);
+    fragment.appendChild(card);
+  });
+
+  // 6. Append all cards to the DOM at once
+  container.appendChild(fragment);
 }
 
-// Call the function to render the cards
-renderCards(myLibrary);
 
-// (Note: If your array contains untrusted user input, use document.createElement() 
-// and textContent instead of innerHTML to prevent XSS security vulnerabilities.)
-
+// Assumes <div id="library-container"></div> exists in your HTML
+const libraryContainer = document.querySelector('#library-container');
+renderBookCards(myLibrary, libraryContainer);
 
 
-// function displayBooks(array) {
- // array.forEach((Book) => {
-   // alert("Hello world!")(Book);
- // });
-// } 
 
 
-// let animals = ["fox", "elephant", "wolf"];
 
-  //  let str = "List of books:\n"
-  //  for (let myLibrary of myLibrarys) {
-  //      let itemNum = myLibrarys.indexOf(myLibrary) + 1;
-  //      str += `${itemNum}: ${myLibrary}\n`
-  //  }
-
-   // alert(str)
-
-
-displayBooks(myLibrary);
 
 
 
@@ -88,10 +81,6 @@ displayBooks(myLibrary);
 
 let uuid = crypto.randomUUID();
 console.log(uuid);
-
-bookOne.sayBook()
-bookTwo.sayBook()
-
 
 
 
