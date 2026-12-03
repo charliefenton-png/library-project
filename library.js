@@ -1,36 +1,34 @@
+
+function Book(title, author, read) {
+  if (!new.target) {
+    throw Error("You must use the 'new' operator to call the constructor");
+  }
+  this.id = crypto.randomUUID();
+  this.title = title;
+  this.author = author;
+  this.read = read;
+}
+
 let myLibrary = [
   { title: 'The Hobbit', author: 'J.R.R. Tolkien', read: true },
   { title: 'Dune', author: 'Frank Herbert', read: false },
   { title: 'Project Hail Mary', author: 'Andy Weir', read: true }
 ];
 
-let bookOne = new Book("Game of Thrones", "George R. R. Martin", "read");
+let bookOne = new Book("Game of Thrones", "George R. R. Martin", true);
+let bookTwo = new Book("Critique of Pure Reason", "Immanuel Kant", false);
 
-let bookTwo = new Book("Critique of Pure Reason", "Immanuel Kant", "read");
+myLibrary.push(bookOne, bookTwo);
 
-
-
-
-
-function Book(title, author, read) {
-  if (!new.target) {
-    throw Error("You must use the 'new' operator to call the constructor");
-  }
-  this.title = title;
-  this.author = author;
-  this.read = read
-  this.sayBook = function() {
-    console.log(this.title, this.author, this.read);
-  };
-}
+const libraryContainer = document.querySelector('#library-container');
+renderBookCards(myLibrary, libraryContainer);
 
 
 function addBookToLibrary(title, author, read) {
-  myLibrary.push({title, author, read});
-  return title, author, read;
+  const book = new Book(title, author, read);
+  myLibrary.push(book);
+  return book;
 }
-
-
 
 
 function renderBookCards(books, container) {
@@ -66,25 +64,20 @@ function renderBookCards(books, container) {
 }
 
 
-// Assumes <div id="library-container"></div> exists in your HTML
-const libraryContainer = document.querySelector('#library-container');
-renderBookCards(myLibrary, libraryContainer);
-
-
-
-
-
-
-
-
-
 
 let uuid = crypto.randomUUID();
 console.log(uuid);
 
+console.log(myLibrary)
 
 
 
-myLibrary.push(bookOne, bookTwo);
-  console.log(myLibrary);
+
+ /* when you add a form, remember that a checkbox gives you a real boolean through checkbox.
+ checked, but a text input or select gives you a string. 
+ If you ever read the status from a <select> with values like "true"/"false", 
+ convert it with value === "true". */
+
+
+
 
