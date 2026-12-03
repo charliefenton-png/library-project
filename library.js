@@ -1,4 +1,3 @@
-
 function Book(title, author, read) {
   if (!new.target) {
     throw Error("You must use the 'new' operator to call the constructor");
@@ -9,10 +8,11 @@ function Book(title, author, read) {
   this.read = read;
 }
 
+
 let myLibrary = [
-  { title: 'The Hobbit', author: 'J.R.R. Tolkien', read: true },
-  { title: 'Dune', author: 'Frank Herbert', read: false },
-  { title: 'Project Hail Mary', author: 'Andy Weir', read: true }
+  new Book('The Hobbit', 'J.R.R. Tolkien', true),
+  new Book('Dune', 'Frank Herbert', false),
+  new Book('Project Hail Mary', 'Andy Weir', true)
 ];
 
 let bookOne = new Book("Game of Thrones", "George R. R. Martin", true);
@@ -65,11 +65,20 @@ function renderBookCards(books, container) {
 
 
 
-let uuid = crypto.randomUUID();
-console.log(uuid);
+
 
 console.log(myLibrary)
 
+
+/* Then every book in the array is a real Book with its own id, 
+and addBookToLibrary works the same way for anything added later.
+
+One small thing: renderBookCards doesn't use the id yet. 
+A common next step is storing it on the card so you can find the right book later, 
+for example for a remove or toggle-read button:
+
+javascript
+card.dataset.id = book.id; */
 
 
 
