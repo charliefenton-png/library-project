@@ -1,0 +1,13 @@
+#library-container {
+    display: flex;   
+    border: 2px, solid, black;
+}
+
+
+
+.book-card {
+    background-color: rgb(180, 180, 222);
+    width: 400px;
+    text-align: center;
+    border: 2px, solid, black;
+}
