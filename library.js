@@ -73,7 +73,7 @@ function addNewBook() {
   document.getElementById("outputtext").innerHTML = newBookFormValue
 };
 
-
+addNewBook()
 /*  */
 
 console.log(myLibrary)
