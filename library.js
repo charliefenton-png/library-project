@@ -57,6 +57,7 @@ function renderBookCards(books, container) {
     // 5. Assemble the card
     card.append(titleEl, authorEl, statusEl);
     fragment.appendChild(card);
+    card.dataset.id = book.id;
   });
 
   // 6. Append all cards to the DOM at once
@@ -65,7 +66,15 @@ function renderBookCards(books, container) {
 
 
 
+function addNewBook() {
+  const newBookForm = document.querySelector('.bookForm')
+  let newBookFormValue = document.querySelector('.bookForm').value 
+  newBookForm.onsubmit = event => event.preventDefault()
+  document.getElementById("outputtext").innerHTML = newBookFormValue
+};
 
+
+/*  */
 
 console.log(myLibrary)
 
@@ -76,6 +85,16 @@ and addBookToLibrary works the same way for anything added later.
 One small thing: renderBookCards doesn't use the id yet. 
 A common next step is storing it on the card so you can find the right book later, 
 for example for a remove or toggle-read button:
+
+
+// Source - https://stackoverflow.com/a/36809391
+// Posted by Clovis Portron, modified by community. See post 'Timeline' for change history
+// Retrieved 2026-12-04, License - CC BY-SA 3.0
+
+
+
+
+
 
 javascript
 card.dataset.id = book.id; */

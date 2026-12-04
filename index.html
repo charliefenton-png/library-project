@@ -11,24 +11,26 @@
  <div id="library-container"></div>    
  <div id="card-container" class="card-grid"></div>
    
-  <button command="show-modal" commandfor="my-dialog">Add new book</button>
+  <button command="show-modal" commandfor="new-book">Add new book</button>
 
-<dialog id="my-dialog">
-  <form>
+<dialog id="new-book">
+  <form class="bookForm">
   <label for="title">Book title:</label><br>
   <input type="text" id="title" name="title" value=""><br>
   <label for="author">Author:</label><br>
   <input type="text" id="author" name="author" value=""><br><br>
   <label for="pages">Number of pages:</label><br>
   <input type="number" id="pages" name="pages" value=""><br>
-  <input type="radio" id="read" name="read" value="read">
+  <input type="radio" id="read" name="readornot" value="read">
   <label for="read">Read</label><br>
-  <input type="radio" id="notread" name="notread" value="notread">
+  <input type="radio" id="notread" name="readornot" value="notread">
   <label for="notread">Not read</label><br>
   <input type="submit" value="Submit">
 </form>
-  <button commandfor="my-dialog" command="close">Close</button>
+  <button commandfor="new-book" command="close">Close</button>
 </dialog>
+
+  <p id="outputtext"></p>
 
  <script src="library.js"></script>       
 </body>
