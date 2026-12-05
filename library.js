@@ -53,9 +53,12 @@ function renderBookCards(books, container) {
     const statusEl = document.createElement('span');
     statusEl.textContent = book.read ? 'Read' : 'Not read yet';
     statusEl.classList.add('book-status', book.read ? 'is-read' : 'is-unread');
+    
+    const removeButton = document.createElement('button');
+    removeButton.textContent = "Remove";
 
     // 5. Assemble the card
-    card.append(titleEl, authorEl, statusEl);
+    card.append(titleEl, authorEl, statusEl, removeButton);
     fragment.appendChild(card);
     card.dataset.id = book.id;
   });

@@ -1,10 +1,7 @@
 #library-container {
     display: flex;   
-    border: 2px, solid, black;
     flex-wrap: wrap;
 }
-
-
 
 .book-card {
     background-color: rgb(180, 180, 222);
@@ -13,7 +10,3 @@
     border: 2px, solid, black;
 }
 
-
-#outputtext {
-    background-color: aqua;
-}
