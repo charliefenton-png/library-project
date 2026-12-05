@@ -65,16 +65,30 @@ function renderBookCards(books, container) {
 }
 
 
+const newBookForm = document.querySelector('.bookForm');
+const newBookDialog = document.querySelector('#new-book');
 
-function addNewBook() {
-  const newBookForm = document.querySelector('.bookForm')
-  let newBookFormValue = document.querySelector('.bookForm').value 
-  newBookForm.onsubmit = event => event.preventDefault()
-  document.getElementById("outputtext").innerHTML = newBookFormValue
-};
+newBookForm.addEventListener('submit', (event) => {
+  event.preventDefault();
 
-addNewBook()
-/*  */
+  const data = new FormData(newBookForm);
+  const title = data.get('title');
+  const author = data.get('author');
+  const read = data.get('readornot') === 'read'; // string -> real boolean
+
+  const book = addBookToLibrary(title, author, read);
+  renderBookCards([book], libraryContainer);
+
+  newBookForm.reset();
+  newBookDialog.close();
+});
+
+
+
+
+
+
+
 
 console.log(myLibrary)
 
