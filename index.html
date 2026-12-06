@@ -10,7 +10,7 @@
 <body>
  <div id="library-container"></div>    
  <div id="card-container" class="card-grid"></div>
-  <button command="show-modal" commandfor="new-book">Add new book</button>
+  <button class="newButton" command="show-modal" commandfor="new-book">Add new book</button>
 
 <dialog id="new-book">
   <form class="bookForm">
@@ -22,9 +22,9 @@
   <label for="read">Read</label><br>
   <input type="radio" id="notread" name="readornot" value="notread">
   <label for="notread">Not read</label><br>
-  <input type="submit" value="Submit">
+  <input class="submitButton" type="submit" value="Submit">
 </form>
-  <button commandfor="new-book" command="close">Close</button>
+  <button class="closeButton" commandfor="new-book" command="close">Close</button>
 </dialog>
 
  <script src="library.js"></script>       
