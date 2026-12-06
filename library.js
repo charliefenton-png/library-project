@@ -57,6 +57,10 @@ function renderBookCards(books, container) {
     const removeButton = document.createElement('button');
     removeButton.textContent = "Remove";
     removeButton.classList.add("rButton");
+    removeButton.addEventListener('click', function() {
+            card.remove();
+         });
+    
 
     // 5. Assemble the card
     card.append(titleEl, authorEl, statusEl, removeButton);
@@ -87,11 +91,6 @@ newBookForm.addEventListener('submit', (event) => {
   newBookDialog.close();
 });
 
-
-function removeButtonF() {
-  remover = document.querySelector('.rButton')
-  remover.addEventListener("click", (card.remove()));
-}
 
 
 
