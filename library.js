@@ -50,7 +50,8 @@ function renderBookCards(books, container) {
     authorEl.classList.add('book-author');
 
     // 4. Create and populate the read status
-    const statusEl = document.createElement('span');
+    const statusEl = document.createElement('button');
+    statusEl.classList.add('readButton');
     statusEl.textContent = book.read ? 'Read' : 'Not read yet';
     statusEl.classList.add('book-status', book.read ? 'is-read' : 'is-unread');
     
