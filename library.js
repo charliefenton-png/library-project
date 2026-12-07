@@ -57,9 +57,11 @@ function renderBookCards(books, container) {
     statusEl.addEventListener('click', function() {
      if(statusEl.classList.contains('is-read')){
                 statusEl.textContent = 'Not read Yet';
+                statusEl.classList = 'is-unread'
             }
            else if(statusEl.classList.contains('is-unread')){
                 statusEl.textContent = 'Read';
+                statusEl.classList = 'is-read'
             }     
          });
     
