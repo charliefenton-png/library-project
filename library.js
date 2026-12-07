@@ -54,6 +54,14 @@ function renderBookCards(books, container) {
     statusEl.classList.add('readButton');
     statusEl.textContent = book.read ? 'Read' : 'Not read yet';
     statusEl.classList.add('book-status', book.read ? 'is-read' : 'is-unread');
+    statusEl.addEventListener('click', function() {
+     if(statusEl.classList.contains('is-read')){
+                statusEl.textContent = 'Not read Yet';
+            }
+           else if(statusEl.classList.contains('is-unread')){
+                statusEl.textContent = 'Read';
+            }     
+         });
     
     const removeButton = document.createElement('button');
     removeButton.textContent = "Remove";
@@ -95,37 +103,10 @@ newBookForm.addEventListener('submit', (event) => {
 
 
 
-
-
 console.log(myLibrary)
 
 
-/* Then every book in the array is a real Book with its own id, 
-and addBookToLibrary works the same way for anything added later.
 
-One small thing: renderBookCards doesn't use the id yet. 
-A common next step is storing it on the card so you can find the right book later, 
-for example for a remove or toggle-read button:
-
-
-// Source - https://stackoverflow.com/a/36809391
-// Posted by Clovis Portron, modified by community. See post 'Timeline' for change history
-// Retrieved 2026-12-04, License - CC BY-SA 3.0
-
-
-
-
-
-
-javascript
-card.dataset.id = book.id; */
-
-
-
- /* when you add a form, remember that a checkbox gives you a real boolean through checkbox.
- checked, but a text input or select gives you a string. 
- If you ever read the status from a <select> with values like "true"/"false", 
- convert it with value === "true". */
 
 
 
