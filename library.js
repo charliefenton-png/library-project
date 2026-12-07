@@ -62,7 +62,7 @@ function renderBookCards(books, container) {
            else if(statusEl.classList.contains('is-unread')){
                 statusEl.textContent = 'Read';
                 statusEl.classList = 'is-read'
-            }     
+            }    
          });
     
     const removeButton = document.createElement('button');
