@@ -9,7 +9,7 @@ html {
 }
 
 .book-card {
-    background: linear-gradient(to bottom, springgreen, rgba(0, 255, 128, 0.374)); 
+    background: linear-gradient(to bottom, rgb(252, 253, 253), rgba(222, 222, 222, 0.374)); 
     width: 400px;
     text-align: center;
     border: 2px, solid, black;
